@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kỷ Yếu Cô Quyến</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Mali:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --bg-color: #fdfcf0; --paper-line: #e3e3e3; --text-color: #5d534a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Mali', cursive; background-color: var(--bg-color);
+      background-image: linear-gradient(var(--paper-line) 1px, transparent 1px), linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+      background-size: 30px 30px; color: var(--text-color); overflow-x: hidden;
+    }
+    .film-grain {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+      z-index: 99;
+    }
+    header { padding: 40px 20px 10px; text-align: center; }
+    h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; margin: 0; color: #8c6a5d; text-shadow: 2px 2px 0px #fff; }
+    .subtitle { font-size: 1.1rem; color: #a9927d; border-bottom: 2px dashed #a9927d; padding-bottom: 5px; display: inline-block; margin-top: 10px; }
+
+    .polaroid-wrapper { display: flex; justify-content: center; margin: 30px 0; }
+    .polaroid {
+      background: #fff; padding: 15px 15px 45px 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      transform: rotate(-3deg); transition: all 0.4s ease; width: 280px; position: relative; cursor: pointer;
+    }
+    .polaroid:hover { transform: rotate(0deg) scale(1.08); box-shadow: 0 15px 30px rgba(0,0,0,0.2); z-index: 10; }
+    .polaroid::before { content: ''; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 100px; height: 30px; background-color: rgba(230, 200, 150, 0.7); z-index: 10; }
+    .polaroid img { width: 100%; height: 320px; object-fit: cover; filter: sepia(15%); }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .sticky-note { background: #fffaac; padding: 20px; box-shadow: 2px 4px 10px rgba(0,0,0,0.1); position: relative; transform: rotate(2deg); transition: transform 0.3s; }
+    .sticky-note:nth-child(even) { background: #d4f0f0; transform: rotate(-1deg); }
+    .sticky-note:hover { transform: scale(1.1) rotate(0); z-index: 5; }
+    .pin { position: absolute; top: -10px; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: #d65a5a; }
+
+    .letter-box {
+      max-width: 600px; margin: 40px auto; background: #fff; padding: 30px 40px; border: 1px solid #ddd;
+      line-height: 1.8; min-height: 180px; text-align: left; font-family: 'Patrick Hand', cursive; font-size: 1.3rem;
+      background-image: repeating-linear-gradient(white 0px, white 24px, #00b0d7 25px);
+    }
+    .cursor { display: inline-block; width: 2px; height: 1.2rem; background: #333; animation: blink 0.8s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    footer { text-align: center; padding: 20px 20px 80px; }
+    .heart-btn {
+      background: #ff6b6b; color: white; border: none; padding: 18px 35px; border-radius: 50px;
+      font-size: 1.2rem; cursor: pointer; font-family: 'Mali', cursive; box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+      transition: all 0.3s; position: relative; z-index: 101;
+    }
+    .heart-btn:hover { transform: scale(1.1); background-color: #ff5252; }
+    
+    .floating-emoji { position: fixed; bottom: -50px; font-size: 30px; animation: floatUp linear forwards; z-index: 1000; pointer-events: none; }
+    @keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+    
+    #player-container { position: absolute; top: -9999px; left: -9999px; }
+  </style>
+</head>
+<body>
+
+  <div class="film-grain"></div>
+  <div id="player-container"><div id="yt-player"></div></div>
+
+  <header>
+    <h1>"Mẹ" Quyến</h1>
+    <div class="subtitle">Niên khóa: Mãi mãi trong tim</div>
+  </header>
+
+  <div class="polaroid-wrapper">
+    <div class="polaroid">
+      <img src="https://scontent.fvca1-4.fna.fbcdn.net/v/t1.15752-9/611129573_1231328922255366_4698497457535662307_n.jpg?stp=dst-jpg_p480x480_tt6&_nc_cat=109&ccb=1-7&_nc_sid=0024fc&_nc_eui2=AeEDnk_ExjXP3MO-eJ5kieYizm0QPWgtt2LObRA9aC23YlPufMkXhIwx1MVYeIpOhWC56LZqnRuXHHel1GbpTwne&_nc_ohc=LL5lP1_wHXQQ7kNvwHY16oi&_nc_oc=Adm8lSZiFnGQQgp5XSuG3wa1bnVuJOeeWG6DAko2i1Bm8YvmO4vmfq5nJnzfWdDePE0&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fvca1-4.fna&oh=03_Q7cD4QHN3zD7jogBOyrY4sEJnduhHeHHcqYV6HOpcL21iDgdpg&oe=698DCAA1" alt="Cô Quyến">
+      <div style="text-align: center; margin-top: 10px; font-family: 'Patrick Hand'; font-size: 1.5rem;">Người lái đò ❤️</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="sticky-note">
+      <div class="pin"></div>
+      <h3 style="font-family: 'Patrick Hand';">💬 Người kể chuyện</h3>
+      <p>Những câu chuyện của cô không chỉ là bài học, mà là hành trang quý giá.</p>
+    </div>
+    <div class="sticky-note">
+      <div class="pin"></div>
+      <h3 style="font-family: 'Patrick Hand';">🧶 Móc len tỉ mỉ</h3>
+      <p>Từng mũi kim đều chứa đựng sự ấm áp cô dành cho học trò.</p>
+    </div>
+  </div>
+
+  <div class="letter-box">
+    <span id="textTarget"></span><span class="cursor"></span>
+  </div>
+
+  <footer>
+    <button id="mainBtn" class="heart-btn" onclick="handleCelebrate()">🎁 Gửi ngàn yêu thương</button>
+    <p style="margin-top: 25px; font-size: 0.8rem; opacity: 0.7;"></p>
+  </footer>
+
+  <script>
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    var player;
+    var stopTimeout; // Biến để quản lý thời gian dừng nhạc
+
+    window.onYouTubeIframeAPIReady = function() {
+      player = new YT.Player('yt-player', {
+        height: '0', width: '0', videoId: '8lifVcl1jgg',
+        playerVars: { 'autoplay': 0, 'controls': 0, 'modestbranding': 1, 'rel': 0 }
+      });
+    };
+
+    function handleCelebrate() {
+      if (player && player.playVideo) {
+        // Xóa bộ đếm cũ nếu có (để tránh việc đang nghe lại mà bị tắt bất ngờ)
+        clearTimeout(stopTimeout);
+
+        // QUAN TRỌNG: Nhảy về giây thứ 0
+        player.seekTo(0);
+        player.playVideo();
+        
+        // Tự động dừng sau 10 giây
+        stopTimeout = setTimeout(function() {
+          player.pauseVideo();
+        }, 15000);
+      } else {
+        setTimeout(handleCelebrate, 1000);
+      }
+
+      // Hiệu ứng thả tim
+      for (let i = 0; i < 30; i++) {
+        setTimeout(createOneHeart, i * 100);
+      }
+    }
+
+    // Hiệu ứng gõ chữ
+    const msg = "Gửi Cô Quyến kính yêu,\n\nThời gian có thể trôi đi, nhưng những kỷ niệm dưới mái trường này sẽ mãi vẹn nguyên. \n\nCảm ơn Cô vì đã luôn kiên nhẫn, yêu thương và dìu dắt chúng em nên người. Chúc Cô luôn hạnh phúc và tràn đầy niềm vui! ❤️";
+    let index = 0;
+    function typeWriter() {
+      const target = document.getElementById("textTarget");
+      if (index < msg.length) {
+        target.innerHTML += msg.charAt(index) === "\n" ? "<br>" : msg.charAt(index);
+        index++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+
+    function createOneHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("floating-emoji");
+      const icons = ['🌸', '💗', '🎀', '✨', '🎈', '❤️'];
+      heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    window.onload = function() {
+      setTimeout(typeWriter, 1000);
+    };
+  </script>
+</body>
+</html>
